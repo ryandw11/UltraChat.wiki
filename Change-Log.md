@@ -1,4 +1,12 @@
-### 2.2
+### 2.3.0
+#### Features:
+- Re-added support for 1.10-1.12
+- Added new language configurations.
+#### Bug Fixes:
+- Fixed the language file formatting. (Fixes the error that happened when the server loaded the plugin for the first time).
+- Fixed default spelling in the language file.
+- Fixed spelling and grammar in some hard coded message.
+### 2.2.0
 - Added support for 1.13
 - Added tabcomplete
 - Removed support for 1.10 - 1.12
