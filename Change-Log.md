@@ -1,3 +1,7 @@
+### 2.3.1
+#### Changes:
+- Added support for 1.14.
+- Events are now Async.
 ### 2.3.0
 #### Features:
 - Re-added support for 1.10-1.12
