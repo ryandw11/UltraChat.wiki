@@ -1,6 +1,28 @@
 # UltraChat API
-## 1.14 API Changes:
-***NOTICE** Events are now async!
+## Using Maven
+```xml
+<repositories>
+	<repository>
+		<id>jitpack.io</id>
+		<url>https://jitpack.io</url>
+	</repository>
+</repositories>
+<dependency>
+        <groupId>com.github.ryandw11</groupId>
+	<artifactId>UltraChat</artifactId>
+	<version>ee4968b309</version>
+        <scope>provided</scope>
+</dependency>
+```
+## Gradle
+```gradle
+repositories {
+	maven { url 'https://jitpack.io' }
+}
+dependencies {
+	implementation 'com.github.ryandw11:UltraChat:ee4968b309'
+}
+```
 ## Starting off
 To start you need to put this:  
 ```Java
