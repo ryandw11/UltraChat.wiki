@@ -97,7 +97,7 @@ Lists off the current hooks!
 
 Have the ability to use blocked commands in the [config.yml](https://github.com/ryandw11/Ultra-Chat/blob/master/config.yml)
 ## Chat Color
-> Permission: ultrachat.color  
+> Permission: ultrachat.chat.color  
 
 Be able to use color chat when you have this permission (This does not involve the /color command!).
 ## Emoji
