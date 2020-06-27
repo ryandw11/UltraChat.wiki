@@ -100,7 +100,11 @@ Have the ability to use blocked commands in the [config.yml](https://github.com/
 > Permission: ultrachat.chat.color  
 
 Be able to use color chat when you have this permission (This does not involve the /color command!).
+## Hex Chat Color
+> Permission: ultrachat.chat.hex  
+  
+Be able to use hex color chat when you have this permission (This does not involve the /color command!). (Example {#FFFFFF})
 ## Emoji
 > Permission: ultrachat.emoji  
-
+  
 Be able to use emoji's. See the emoji page for more info! (Removed in recent updates. Will be added back in)
