@@ -2,44 +2,34 @@
 ## Starting off
 To start you need to put this:  
 ```Java
-UltraChatAPI chat = new UltraChatAPI(UltraChatAPI.plugin);
+UltraChatAPI chat = new UltraChatAPI();
 ```  
 This will allow you to access the API features.
 ## Events
-### Json Event
-There is also a json chat event since the main chat event gets cancelled. If developing a plugin and you want to modify the chat with json this is the event for you.
-```Java
+### A Note on AsyncPlayerChatEvent
+The plugin has the highest event priority on all 3 chat types. (In Bukkit highest priority means that the code is ran last, confusing, I know).  
+The plugin removes all of the recipients and ***does not cancel the event itself***.  
+As long as you do not edit the formatting or require UltraChat specific api then this event will work perfectly for the Normal and Channel chat types.  
+This event will only fire if the local chat is used when in Range mode.  
+To add compatibility for World and Local chat in range mode you need to use the UltraChatEvent.    
+### UltraChatEvent
+The Ultra Chat Event is an event that is called when ever someone chats using the any of the 3 chat types (Normal, Range, Channel).
+```java
 @EventHandler
-public void onChat(JsonChatEvent e){
-	e.setCancelled(true); //does not show the message.
-	UltraChatAPI u = new UltraChatAPI(UltraChat.plugin);
-	u.setPlayerColor(e.getPlayer(), "&5"); //this sets the player message color. (Note: will not be called due to the event being cancelled).
+public void onChat(UltraChatEvent event) {
 }
-```  
-You would call this event like any other one in the onEnable method.  
-[Here is the javadoc for assistance.](https://ryandw11.github.io/Ultra-Chat/)
-
-### Global Chat Event
-```Java
+```
+[Check out the methods for UltraChatEvent here](https://ryandw11.github.io/UltraChat/)(In me.ryandw11.api.events package)  
+One of the unique things about the event is the properties. The properties contain information about the unique type at hand.  
+For example to get the channel the player is chatting in you can do this:  
+```java
 @EventHandler
-public void onChat(GlobalChatEvent e){
-	e.setCancelled(true); //does not show the message.
-	UltraChatAPI u = new UltraChatAPI(UltraChat.plugin);
-	u.setPlayerColor(e.getPlayer(), "&5"); //this sets the player message color. (Note: will not be called due to the event being cancelled).
+public void onChat(UltraChatEvent event) {
+    if(event.getType() != ChatType.CHANNEL) return;
+    ChannelProperties prop = (ChannelProperties) event.getProperties();
+    System.out.println(prop.getChannel().getName());
 }
-```  
-Global chat event is triggered when ranged chat is enabled and the /global command is done.  
-Note: this does not have a recipients value.
-### World Chat Event
-```Java
-@EventHandler
-public void onChat(WorldChatEvent e){
-	e.setCancelled(true); //does not show the message.
-	UltraChatAPI u = new UltraChatAPI(UltraChat.plugin);
-	u.setPlayerColor(e.getPlayer(), "&5"); //this sets the player message color. (Note: will not be called due to the event being cancelled).
-}
-```  
-The world chat event is triggered when ranged chat is enabled and the /world command is done.
+```
 
 ## Player Formatting
 This is a handy class to have when trying to get information about the player. 
