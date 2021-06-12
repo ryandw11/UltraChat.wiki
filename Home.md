@@ -2,6 +2,8 @@ Welcome to the UltraChat wiki!
 
 ![Ultra Chat](http://i.imgur.com/08rj8GW.png)
 
+**Note: An complete rewrite is currently in progress.**
+
 This is a great Chat plugin to use for your server! Use this wiki to help you!
 
 **This plugins requires Java 8 to run with versions 2.1.1+!**
